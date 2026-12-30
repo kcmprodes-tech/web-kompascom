@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width">
+	<meta name="description" content="Kompas.com Store">
+	<meta name="author" content="Kompas Cyber Media">
+
+	<title>KOMPAS.com Store</title>
+	<link rel="apple-touch-icon" href="../asset/images/apple-touch-icon.png">
+	<link rel="shortcut icon" href="../asset/images/favicon-16x16.png">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+	<style>
+	:root {
+		color-scheme: light dark;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		--store-bg: #fff;
+		--store-card-bg: #fff;
+		--store-thumb-bg: #f3f3f3;
+		--store-border: #e7e8e9;
+		--store-title: #232426;
+		--store-muted: #878b92;
+		--store-primary: #0f79c6;
+		--store-price: #e75524;
+		--store-shadow: rgba(0, 0, 0, .16);
+		--store-arrow-filter: invert(39%) sepia(5%) saturate(18%) hue-rotate(109deg) brightness(98%) contrast(89%);
+		
+		
+		--elevation-2: #F0F0F0;
+		/* di body, bukan di .store-slider, supaya .wStoreSliderWrap ikut mewarisi */
+		--store-card-width: 176px;
+		margin: 0;
+		font-family: Inter, Arial, sans-serif;
+		background: var(--store-bg);
+	}
+
+	body.theme-dark,
+	body.darkMsg {
+		--store-bg: #121212;
+		--store-card-bg: #232426;
+		--store-thumb-bg: #36383a;
+		--store-border: #36383a;
+		--store-title: rgba(255, 255, 255, .87);
+		--store-muted: rgba(255, 255, 255, .56);
+		--store-primary: #88c8f6;
+		--store-shadow: rgba(0, 0, 0, .4);
+		--store-arrow-filter: invert(100%) sepia(93%) saturate(0%) hue-rotate(303deg) brightness(104%) contrast(101%);
+	
+		--elevation-2: #2A2A2A;
+	}
+
+	body.theme-light:not(.darkMsg) {
+		--store-bg: #fff;
+		--store-card-bg: #fff;
+		--store-thumb-bg: #f3f3f3;
+		--store-border: #e7e8e9;
+		--store-title: #232426;
+		--store-muted: #878b92;
+		--store-primary: #0f79c6;
+		--store-shadow: rgba(0, 0, 0, .16);
+		--store-arrow-filter: invert(39%) sepia(5%) saturate(18%) hue-rotate(109deg) brightness(98%) contrast(89%);
+	
+		--elevation-2: #F0F0F0;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.wStore {
+		border-top: 8px solid var(--elevation-2);
+		background: var(--store-bg);
+		padding: 16px 15px 32px;
+	}
+
+	.sectionHead.-sc {
+		position: relative;
+		margin-top: 0;
+		margin-bottom: 12px;
+	}
+
+	.sectionHead-wrap {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+	}
+
+	.sectionHead-wrap,
+	.sectionHead-title {
+		color: var(--store-title);
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	.sectionHead-title > a {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.icon-kanal {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		background-color: #0F79C6;
+		border-radius: 12px;
+	}
+
+	.icoBase {
+		display: inline-flex;
+		width: 24px;
+		height: 24px;
+		flex: 0 0 auto;
+	}
+
+	.icoCaret-right::before {
+		content: "";
+		width: 10px;
+		height: 10px;
+		margin: auto;
+		border-top: 1px solid currentColor;
+		border-right: 1px solid currentColor;
+		transform: rotate(45deg);
+	}
+
+	.wStoreSliderWrap {
+		position: relative;
+		margin: 0 -15px;
+	}
+
+	.store-slider {
+		display: flex;
+		gap: 16px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-behavior: smooth;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+
+		scroll-padding: 15px;
+		padding: 0 15px;
+
+	}
+
+	.store-slider::-webkit-scrollbar {
+		display: none;
+	}
+
+	.product-card {
+		display: flex;
+		flex: 0 0 var(--store-card-width);
+		flex-direction: column;
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid var(--store-border);
+		border-radius: 12px;
+		background: var(--store-card-bg);
+		scroll-snap-align: start;
+	}
+
+	.product-card-thumb {
+		position: relative;
+		aspect-ratio: 1 / 1;
+		background: var(--store-thumb-bg);
+	}
+
+	.product-card-thumb img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.product-card-disc {
+		position: absolute;
+		z-index: 2;
+		top: 8px;
+		right: 8px;
+		padding: 3px 8px;
+		border-radius: 999px;
+		background: var(--store-card-bg);
+		color: var(--store-primary);
+		font-size: 12px;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+
+	.product-card-body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: 8px;
+		padding: 12px;
+	}
+
+	.product-card-title {
+		display: -webkit-box;
+		min-height: calc(14px * 1.3 * 3);
+		margin: 0;
+		overflow: hidden;
+		color: var(--store-title);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.3;
+		word-break: break-word;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+	}
+
+	.product-card-price {
+		display: flex;
+		flex-direction: column;
+		margin-top: auto;
+		color: var(--store-price);
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	.product-card-price-old {
+		color: var(--store-muted);
+		font-size: 12px;
+		font-weight: 400;
+		text-decoration: line-through;
+	}
+
+	.store-nav {
+		position: absolute;
+		z-index: 2;
+		top: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		margin-top: auto;
+		border: 1px solid var(--store-border);
+		border-radius: 100%;
+		padding: 0 5px;
+		background: var(--store-card-bg);
+		box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .1);
+		cursor: pointer;
+		transition: all .3s ease;
+		transform: translateY(-50%);
+	}
+
+	.store-nav::after {
+		position: absolute;
+		content: "";
+		width: 16px;
+		height: 16px;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' fill='none'/%3E%3Cpolyline points='96 48 176 128 96 208' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: center;
+		filter: var(--store-arrow-filter);
+	}
+
+	.store-nav:focus {
+		outline: none;
+	}
+
+	.store-nav.is-hidden {
+		display: none;
+	}
+
+	.store-nav-prev {
+		left: 4px;
+	}
+
+	.store-nav-prev::after {
+		transform: rotate(180deg);
+	}
+
+	.store-nav-next {
+		right: 4px;
+	}
+
+	body.is-store-fit .wStore {
+		padding: 16px 0 32px;
+	}
+
+	/* area terlihat dikunci tepat 3 kartu, supaya kartu ke-4 tidak mengintip
+	   terpotong di ruang sisa saat lebar kartu sudah fix 236px (> 740px).
+	   Panah tetap bisa menggeser ke produk berikutnya. */
+	body.is-store-fit .wStoreSliderWrap {
+		margin: 0;
+		max-width: calc(var(--store-card-width) * 3 + 32px);
+	}
+
+	body.is-store-fit .store-slider {
+		overflow-x: hidden;
+		padding: 0;
+		/* harus ikut 0: scroll-padding menggeser snapport, jadi snap mendarat
+		   15px sebelum tepi kartu dan kartu ke-3 terpotong setelah klik next */
+		scroll-padding: 0;
+	}
+
+	body.is-store-fit .product-card {
+		flex: 0 0 var(--store-card-width);
+	}
+
+	body.is-store-fit .product-card-title {
+		font-size: 16px;
+	}
+	</style>
+</head>
+
+<body>
+    <!-- main -->
+    <main>
+        <section class="wStore">
+
+            <!-- head: title + link ke store -->
+            <div class="sectionHead -sc">
+                <div class="sectionHead-wrap">
+					<div class="icon-kanal">
+						<img src="https://asset.kompas.com/data/2025/store/images/basket.svg" alt="Store">
+					</div>
+                    <div class="sectionHead-inner">
+                        <div class="sectionHead-title">
+                            <a href="https://www.kompas.com/store?source=widget" target="_parent">
+                                KOMPAS.com Store
+                                <span class="icoBase icoCaret-right"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- slider produk -->
+            <div class="wStoreSliderWrap">
+                <div class="store-slider" id="storeSlider">
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://asset.kompas.com/data/photo/2026/01/21/69705029bdffa.png" alt="Premium Kompas ONE" loading="lazy">
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">Premium Kompas ONE</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp69.000</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://asset.kompas.com/data/photo/2026/01/21/69704c8e179b9.png" alt="Premium Kompas.com+ LITE" loading="lazy">
+                            <span class="product-card-disc">40%</span>
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">Premium Kompas.com+ LITE</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp10.000</span>
+                                <span class="product-card-price-old">Rp15.000</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://asset.kompas.com/data/photo/2026/01/21/69704e0a628ee.png" alt="Premium Kompas.com+ MAX" loading="lazy">
+                            <span class="product-card-disc">40%</span>
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">Premium Kompas.com+ MAX</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp19.000</span>
+                                <span class="product-card-price-old">Rp39.000</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://assets-studiohub.kompas.com/video2019/73f614858444241bddf143/540215f09795253893cd8f8bcbd250fa/t_540215f09795253893cd8f8bcbd250fa.jpeg" alt="BEGINU Podcast: Jason Ranti Membebaskan Dongker dari Tirani Punk" loading="lazy">
+                            <span class="product-card-disc">40%</span>
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">BEGINU Podcast: Jason Ranti Membebaskan Dongker dari Tirani Punk</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp25.000</span>
+                                <span class="product-card-price-old">Rp50.000</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://asset.kompas.com/data/photo/2026/01/12/696499c502f8f.webp" alt="Payung Eksklusif Kompas.com" loading="lazy">
+                            <span class="product-card-disc">40%</span>
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">Payung Eksklusif Kompas.com</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp97.000</span>
+                                <span class="product-card-price-old">Rp160.000</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://asset.kompas.com/data/photo/2026/01/16/6969fd5d9274b.webp" alt="Tumbler Eksklusif Kompas.com" loading="lazy">
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">Tumbler Eksklusif Kompas.com</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp96.000</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://asset.kompas.com/data/photo/2025/12/21/6947683e2533c.webp" alt="Kaos Hitam Ekslusif Kompas.com “Mencari Kebenaran, Bukan Pembenaran" loading="lazy">
+                            <span class="product-card-disc">40%</span>
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">Kaos Hitam Ekslusif Kompas.com “Mencari Kebenaran, Bukan Pembenaran</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp97.000</span>
+                                <span class="product-card-price-old">Rp160.000</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://www.kompas.com/store?source=widget" target="_parent"
+                        class="product-card">
+
+                        <div class="product-card-thumb">
+                            <img src="https://asset.kompas.com/data/photo/2025/12/21/6947683e2533c.webp" alt="Gelas Mug Eksklusif Kompas.com Keramik Elegan" loading="lazy">
+                        </div>
+
+                        <div class="product-card-body">
+                            <h3 class="product-card-title">Gelas Mug Eksklusif Kompas.com Keramik Elegan</h3>
+
+                            <div class="product-card-price">
+                                <span>Rp47.000</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <button class="store-nav store-nav-prev" type="button" aria-label="Produk sebelumnya" onclick="slideStore(-1)"></button>
+                <button class="store-nav store-nav-next" type="button" aria-label="Produk berikutnya" onclick="slideStore(1)"></button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function slideStore(direction) {
+            const slider = document.getElementById('storeSlider');
+            const card = slider.querySelector('.product-card');
+            if (!card) return;
+            // getBoundingClientRect, bukan offsetWidth: lebar kartu di mode fit
+            // pecahan (mis. 171.67px) dan offsetWidth membulatkannya
+            const scrollAmount = card.getBoundingClientRect().width + STORE_GAP;
+            slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // < 545px   : mode mobile — slider geser, kartu 176px
+        // 545–740px : 3 kolom, lebar kartu mengikuti kontainer
+        // > 740px   : 3 kolom, lebar kartu fix 236px
+        const STORE_FIT_MIN = 545;
+        const STORE_CARD_MOBILE = 176;
+        const STORE_CARD_MAX = 236;
+        const STORE_GAP = 16;
+
+        // Diukur dari viewport, bukan dari lebar slider: lebar slider ikut berubah
+        // 30px saat kelas is-store-fit menyala (margin .wStoreSliderWrap), jadi
+        // memakainya sebagai acuan membuat mode fit/mobile berayun di sekitar ambang.
+        function getStoreViewportWidth() {
+            return window.innerWidth || document.documentElement.clientWidth || 0;
+        }
+
+        function updateStoreCardWidth() {
+            const slider = document.getElementById('storeSlider');
+            if (!slider) return;
+
+            const viewportWidth = getStoreViewportWidth();
+            if (!viewportWidth) {
+                window.requestAnimationFrame(updateStoreCardWidth);
+                return;
+            }
+
+            const isFit = viewportWidth >= STORE_FIT_MIN;
+            const fitWidth = (viewportWidth - STORE_GAP * 2) / 3;
+            const cardWidth = isFit
+                ? Math.min(fitWidth, STORE_CARD_MAX)
+                : STORE_CARD_MOBILE;
+
+            document.body.classList.toggle('is-store-fit', isFit);
+            document.body.style.setProperty('--store-card-width', `${cardWidth}px`);
+        }
+
+        function updateStoreNav() {
+            const slider = document.getElementById('storeSlider');
+            const prev = document.querySelector('.store-nav-prev');
+            const next = document.querySelector('.store-nav-next');
+            if (!slider || !prev || !next) return;
+
+            const maxScroll = slider.scrollWidth - slider.clientWidth;
+            const isStart = slider.scrollLeft <= 1;
+            const isEnd = slider.scrollLeft >= maxScroll - 1;
+
+            prev.classList.toggle('is-hidden', isStart || maxScroll <= 1);
+            next.classList.toggle('is-hidden', isEnd || maxScroll <= 1);
+        }
+
+        // baca cookie untuk tema _mode
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if (parts.length === 2) return parts.pop().split(';').shift();
+        }
+        function setStoreTheme(mode) {
+            const resolvedMode = mode === 'system' ? getStoreSystemTheme() : mode;
+            const isDark = resolvedMode === 'dark' || resolvedMode === 'theme-dark' || resolvedMode === 'darkMsg';
+            const isLight = resolvedMode === 'light' || resolvedMode === 'theme-light';
+
+            if (isDark) {
+                document.body.classList.add('theme-dark', 'darkMsg');
+                document.body.classList.remove('theme-light');
+            } else if (isLight) {
+                document.body.classList.add('theme-light');
+                document.body.classList.remove('theme-dark', 'darkMsg');
+            }
+        }
+
+        function getStoreSystemTheme() {
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function getStoreThemeMessage(data) {
+            if (typeof data === 'string') return data;
+            if (!data || typeof data !== 'object') return '';
+            return data.mode || data.theme || data._mode || data.darkMode || '';
+        }
+
+        function getStoreParentTheme() {
+            try {
+                const frame = window.frameElement;
+                const parentBody = window.parent && window.parent.document ? window.parent.document.body : null;
+
+                if (parentBody && parentBody.classList.contains('theme-dark')) return 'dark';
+                if (parentBody && parentBody.classList.contains('theme-light')) return 'light';
+                if (frame && frame.classList.contains('darkMsg')) return 'darkMsg';
+            } catch (error) {
+                return '';
+            }
+
+            return '';
+        }
+
+        const themeMode = getCookie('_mode');
+        setStoreTheme(themeMode || getStoreParentTheme());
+
+        window.addEventListener('message', function(event) {
+            setStoreTheme(getStoreThemeMessage(event.data));
+        });
+
+        try {
+            const parentBody = window.parent && window.parent.document ? window.parent.document.body : null;
+            if (parentBody && 'MutationObserver' in window) {
+                const storeThemeObserver = new MutationObserver(function() {
+                    setStoreTheme(getStoreParentTheme());
+                });
+                storeThemeObserver.observe(parentBody, {
+                    attributes: true,
+                    attributeFilter: ['class']
+                });
+            }
+        } catch (error) {}
+
+        if (window.matchMedia) {
+            const storeDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const updateSystemStoreTheme = function() {
+                if (getCookie('_mode') === 'system') {
+                    setStoreTheme('system');
+                }
+            };
+
+            if (storeDarkScheme.addEventListener) {
+                storeDarkScheme.addEventListener('change', updateSystemStoreTheme);
+            } else if (storeDarkScheme.addListener) {
+                storeDarkScheme.addListener(updateSystemStoreTheme);
+            }
+        }
+
+        const storeSlider = document.getElementById('storeSlider');
+        if (storeSlider) {
+            function updateStoreLayout() {
+                updateStoreCardWidth();
+                updateStoreNav();
+            }
+
+            storeSlider.addEventListener('scroll', updateStoreNav);
+            window.addEventListener('resize', updateStoreLayout);
+            window.addEventListener('load', updateStoreLayout);
+
+            if ('ResizeObserver' in window) {
+                const storeResizeObserver = new ResizeObserver(updateStoreLayout);
+                storeResizeObserver.observe(storeSlider);
+            }
+
+            updateStoreLayout();
+        }
+    </script>
+</body>
+
+</html>
