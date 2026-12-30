@@ -972,6 +972,8 @@
   letter-spacing: -0.12px;
 }
 .kol-card__author b {
+  font-size: 14px;
+  letter-spacing: -0.14px;
   font-weight: 600;
   color: #36383a;
 }
