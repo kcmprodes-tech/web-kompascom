@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat konten - Kompas.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="module" src="/src/js/riwayat.js"></script>
+  </head>
+  <body class="rw-body" data-page="riwayat">
+    <header class="hm-header">
+      <div class="hm-bar">
+        <a class="hm-brand" href="./index.html" aria-label="Kompas.com">
+          <img class="hm-logo" src="/assets/home/logo-kompas.svg" alt="Kompas.com" />
+        </a>
+        <div class="hm-actions">
+          <!-- order as the design repo header (Figma 11997:54598): store, K+, profile/avatar, menu -->
+          <a class="hm-act" href="https://store.kompas.com" target="_blank" rel="noopener" aria-label="Store">
+            <img src="/assets/home/icons/handbag.svg" alt="" aria-hidden="true" />
+          </a>
+          <a class="hm-act hm-act--kplus" href="./kompasplus.html" aria-label="Kompas+">
+            <img src="/assets/home/icons/kplus.svg" alt="" aria-hidden="true" />
+          </a>
+          <a class="hm-act hm-act--user" href="./account.html" aria-label="Akun">
+            <span class="hm-user-ring"><img src="/assets/home/icons/user.svg" alt="" aria-hidden="true" /></span>
+          </a>
+          <button class="hm-act hm-act--menu" type="button" aria-label="Jelajahi" aria-expanded="false" aria-controls="navpanel" data-navpanel-toggle>
+            <span class="hm-burger" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Riwayat konten / Konten disimpan / Konten disukai (design repo partial riwayat_content, Figma 12118:24576) -->
+    <main class="rw">
+      <div class="rw-ads"><img src="/assets/riwayat/iklan.png" alt="Iklan" width="300" height="140" /></div>
+
+      <nav class="rw-crumb" aria-label="Breadcrumb">
+        <a href="./index.html">Home</a>
+        <a href="./account.html">Akun</a>
+        <span aria-current="page" data-rw-title>Riwayat konten</span>
+      </nav>
+
+      <h1 class="rw-title" data-rw-title>Riwayat konten</h1>
+
+      <div class="rw-tabs" role="group" aria-label="Saring menurut jenis konten">
+        <button class="rw-tab" type="button" data-rw-tab data-type="" aria-pressed="true">Semua</button>
+        <button class="rw-tab" type="button" data-rw-tab data-type="artikel" aria-pressed="false">Artikel</button>
+        <button class="rw-tab" type="button" data-rw-tab data-type="video" aria-pressed="false">Video</button>
+        <button class="rw-tab" type="button" data-rw-tab data-type="podcast" aria-pressed="false">Podcast</button>
+        <button class="rw-tab" type="button" data-rw-tab data-type="klip" aria-pressed="false">Klip</button>
+      </div>
+
+      <ul class="rw-list" data-rw-list></ul>
+
+      <p class="rw-empty" data-rw-empty hidden></p>
+
+      <div class="rw-loader" role="status" aria-label="Memuat konten lainnya" data-rw-loader><span></span></div>
+    </main>
+  </body>
+</html>

@@ -115,9 +115,9 @@
       <section class="ac-sec">
         <h2 class="ac-sec__title">Aktivitas</h2>
         <ul class="ac-list">
-          <li><a class="ac-row" href="#" data-auth><span class="ac-ic ac-ic--riwayat"></span><span class="ac-row__label">Riwayat</span><span class="ac-chev"></span></a></li>
-          <li><a class="ac-row" href="#" data-auth><span class="ac-ic ac-ic--bookmark"></span><span class="ac-row__label">Konten disimpan</span><span class="ac-chev"></span></a></li>
-          <li><a class="ac-row" href="#" data-auth><span class="ac-ic ac-ic--thumbs-up"></span><span class="ac-row__label">Konten disukai</span><span class="ac-chev"></span></a></li>
+          <li><a class="ac-row" href="./riwayat.html" data-auth><span class="ac-ic ac-ic--riwayat"></span><span class="ac-row__label">Riwayat konten</span><span class="ac-chev"></span></a></li>
+          <li><a class="ac-row" href="./disimpan.html" data-auth><span class="ac-ic ac-ic--bookmark"></span><span class="ac-row__label">Konten disimpan</span><span class="ac-chev"></span></a></li>
+          <li><a class="ac-row" href="./disukai.html" data-auth><span class="ac-ic ac-ic--thumbs-up"></span><span class="ac-row__label">Konten disukai</span><span class="ac-chev"></span></a></li>
           <li><a class="ac-row" href="#" data-auth><span class="ac-ic ac-ic--chat"></span><span class="ac-row__label">Konten dikomentari</span><span class="ac-chev"></span></a></li>
         </ul>
       </section>
@@ -128,7 +128,7 @@
         <ul class="ac-list">
           <li><a class="ac-row" href="#" data-auth><span class="ac-ic ac-ic--credit-card"></span><span class="ac-row__label">Riwayat transaksi</span><span class="ac-chev"></span></a></li>
           <li><a class="ac-row" href="#" data-auth><span class="ac-ic ac-ic--ticket"></span><span class="ac-row__label">Tiketmu</span><span class="ac-chev"></span></a></li>
-          <li><a class="ac-row" href="#" data-auth><span class="ac-ic ac-ic--handbag"></span><span class="ac-row__label">Daftar pesanan</span><span class="ac-chev"></span></a></li>
+          <li><a class="ac-row" href="https://store.kompas.com/akun" target="_blank" rel="noopener" data-auth><span class="ac-ic ac-ic--handbag"></span><span class="ac-row__label">Daftar pesanan</span><span class="ac-chev"></span></a></li>
         </ul>
       </section>
 
@@ -137,11 +137,28 @@
         <h2 class="ac-sec__title">Pengaturan</h2>
         <ul class="ac-list">
           <li>
-            <button class="ac-row ac-row--mode" type="button" data-mode-toggle>
-              <span class="ac-ic ac-ic--sun"></span>
-              <span class="ac-row__label">Mode tampilan</span>
-              <span class="ac-row__mode" data-mode-label>Terang</span>
-            </button>
+            <!-- design repo partial accountMenu_mode: the row opens Otomatis / Mode terang / Mode gelap -->
+            <details class="ac-mode" data-mode-menu>
+              <summary class="ac-row ac-row--mode">
+                <span class="ac-ic ac-ic--sun"></span>
+                <span class="ac-row__label">Mode tampilan</span>
+                <span class="ac-row__mode" data-mode-label>Terang</span>
+              </summary>
+              <div class="ac-mode__menu" role="group" aria-label="Mode tampilan">
+                <button class="ac-mode__opt" type="button" data-mode="system" data-value="Otomatis" aria-pressed="false">
+                  <span class="ac-mode__ic ac-mode__ic--system" aria-hidden="true"></span>
+                  Otomatis
+                </button>
+                <button class="ac-mode__opt" type="button" data-mode="light" data-value="Terang" aria-pressed="true">
+                  <span class="ac-mode__ic ac-mode__ic--light" aria-hidden="true"></span>
+                  Mode terang
+                </button>
+                <button class="ac-mode__opt" type="button" data-mode="dark" data-value="Gelap" aria-pressed="false">
+                  <span class="ac-mode__ic ac-mode__ic--dark" aria-hidden="true"></span>
+                  Mode gelap
+                </button>
+              </div>
+            </details>
           </li>
           <li><a class="ac-row" href="#"><span class="ac-ic ac-ic--sparkle"></span><span class="ac-row__label">Minat</span><span class="ac-chev"></span></a></li>
           <li><a class="ac-row" href="#"><span class="ac-ic ac-ic--bell"></span><span class="ac-row__label">Notifikasi</span><span class="ac-chev"></span></a></li>

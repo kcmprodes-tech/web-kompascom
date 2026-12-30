@@ -115,18 +115,13 @@ if (memberCard && state === "memberN") {
   memberCard.querySelector(".ac-member__toggle")?.addEventListener("click", () => setExpanded(false));
 }
 
-/* ---------- Theme (Mode tampilan) ---------- */
+/* ---------- Theme (Mode tampilan): Otomatis / Mode terang / Mode gelap ---------- */
+// Saved choice is "system" | "light" | "dark"; "system" follows the device setting.
 const THEME_KEY = "kompas-account-theme";
+const modeMenu = document.querySelector("[data-mode-menu]");
 const modeLabel = document.querySelector("[data-mode-label]");
-
-function systemPrefersDark() {
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function applyTheme(theme) {
-  body.dataset.theme = theme;
-  if (modeLabel) modeLabel.textContent = theme === "dark" ? "Gelap" : "Terang";
-}
+const modeOptions = [...document.querySelectorAll("[data-mode]")];
+const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
 let saved;
 try {
@@ -134,18 +129,49 @@ try {
 } catch {
   saved = null;
 }
-const initialTheme = params.get("theme") || saved || (systemPrefersDark() ? "dark" : "light");
-applyTheme(initialTheme === "dark" ? "dark" : "light");
+let mode = ["system", "light", "dark"].includes(params.get("theme")) ? params.get("theme") : saved || "system";
 
-document.querySelector("[data-mode-toggle]")?.addEventListener("click", () => {
-  const next = body.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(next);
-  try {
-    localStorage.setItem(THEME_KEY, next);
-  } catch {
-    /* ignore */
-  }
-});
+function applyMode() {
+  const dark = mode === "dark" || (mode === "system" && darkQuery?.matches);
+  body.dataset.theme = dark ? "dark" : "light";
+  modeOptions.forEach((opt) => {
+    const active = opt.dataset.mode === mode;
+    opt.setAttribute("aria-pressed", String(active));
+    if (active && modeLabel) modeLabel.textContent = opt.dataset.value;
+  });
+}
+applyMode();
+darkQuery?.addEventListener("change", () => mode === "system" && applyMode());
+
+modeOptions.forEach((opt) =>
+  opt.addEventListener("click", () => {
+    mode = opt.dataset.mode;
+    try {
+      localStorage.setItem(THEME_KEY, mode);
+    } catch {
+      /* ignore */
+    }
+    applyMode();
+    modeMenu.open = false;
+    modeMenu.querySelector("summary").focus({ preventScroll: true });
+  }),
+);
+
+if (modeMenu) {
+  // near the bottom of the screen: scroll so the whole menu shows
+  modeMenu.addEventListener("toggle", () => {
+    if (modeMenu.open) modeMenu.querySelector(".ac-mode__menu").scrollIntoView({ block: "nearest" });
+  });
+  // close on outside click / Esc
+  document.addEventListener("click", (e) => {
+    if (modeMenu.open && !modeMenu.contains(e.target)) modeMenu.open = false;
+  });
+  modeMenu.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !modeMenu.open) return;
+    modeMenu.open = false;
+    modeMenu.querySelector("summary").focus({ preventScroll: true });
+  });
+}
 
 /* ---------- Close: go back to the previous page ---------- */
 document.querySelector(".ac-close")?.addEventListener("click", (event) => {

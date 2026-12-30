@@ -23,6 +23,8 @@
   --pkg-bg: rgba(255, 255, 255, 0.72);
   --avatar-chip: rgba(255, 255, 255, 0.5);
   --avatar-brd: #ffffff;
+  --mode-bg: #ffffff;
+  --mode-brd: #e7e7e7;
 
   margin: 0;
   background: var(--s);
@@ -50,6 +52,8 @@
   --pkg-bg: rgba(255, 255, 255, 0.05);
   --avatar-chip: rgba(255, 255, 255, 0.08);
   --avatar-brd: rgba(255, 255, 255, 0.16);
+  --mode-bg: #1f1f1f;
+  --mode-brd: #2c2c2c;
 }
 
 /* ---------- Icon primitives (exact Figma SVGs via mask) ---------- */
@@ -511,6 +515,72 @@
   font-size: 16px;
   font-weight: 600;
   color: var(--ink);
+}
+
+/* ---------- Mode tampilan menu (design repo .accountMenu-mode) ---------- */
+.ac-mode {
+  position: relative;
+}
+.ac-mode summary {
+  list-style: none;
+}
+.ac-mode summary::-webkit-details-marker {
+  display: none;
+}
+.ac-mode__menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  min-width: 180px;
+  padding: 8px;
+  border: 1px solid var(--mode-brd);
+  border-radius: 12px;
+  background: var(--mode-bg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  scroll-margin: 16px;
+}
+.ac-mode__opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--t1);
+  font: 400 14px/20px "Inter", sans-serif;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ac-mode__opt:hover {
+  background: var(--e1);
+}
+.ac-mode__opt[aria-pressed="true"] {
+  color: #0f79c6;
+  font-weight: 600;
+}
+.ac-body[data-theme="dark"] .ac-mode__opt[aria-pressed="true"] {
+  color: #5aa9e6;
+}
+.ac-mode__ic {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+.ac-mode__ic--system {
+  --m: url("/assets/account/icons/mode-circle-half.svg");
+}
+.ac-mode__ic--light {
+  --m: url("/assets/account/icons/mode-sun.svg");
+}
+.ac-mode__ic--dark {
+  --m: url("/assets/account/icons/mode-moon.svg");
 }
 
 /* ---------- State visibility ---------- */
