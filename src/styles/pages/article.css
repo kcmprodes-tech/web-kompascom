@@ -77,7 +77,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: -0.12px;
-  color: #0f79c6;
+  color: #2a2a2a; /* text/primary */
   white-space: nowrap;
 }
 .art-app__ext {
